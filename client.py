@@ -26,6 +26,18 @@ def start_client():
             # Es necesario codificar el string a bytes antes de enviar
             client_socket.send(message.encode('utf-8'))
 
+            # Recibir la respuesta del servidor
+            data = client_socket.recv(1024)
+
+            # Si no se reciben datos, la conexión ha sido cerrada
+            if not data:
+                print("Conexión cerrada por el server.")
+                break
+
+            message = data.decode('utf-8')
+            print(f"Server dice: {message}")
+
+
     except ConnectionRefusedError:
         print("No se pudo conectar al servidor. Asegúrate de que esté ejecutándose.")
     except socket.error as e:

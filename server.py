@@ -30,31 +30,33 @@ def start_server():
     client_socket, addr = server_socket.accept()
     print(f"Conexión establecida con: {addr}")
 
-    def leer_data_cliente():
-        """
-        Función para leer datos del cliente.
-        """
-        # Recibir datos del cliente
-        # 1024 es el tamaño del buffer (bytes)
-        data = client_socket.recv(1024)
-            
-        # Si no se reciben datos, la conexión ha sido cerrada
-        if not data:
-            print("Conexión cerrada por el cliente.")
-            return
-            
-        # Decodificar los bytes a string y mostrar el mensaje
-        message = data.decode('utf-8')
-        print(f"Cliente dice: {message}")
-
     try:
         while True:            
-            # Enviar datos al cliente
-            response = input("Server: ")
-            client_socket.send(response.encode('utf-8'))
+            # Recibir datos del cliente
+            # 1024 es el tamaño del buffer (bytes)
+            data = client_socket.recv(1024)
+            
+            # Si no se reciben datos, la conexión ha sido cerrada
+            if not data:
+                print("Conexión cerrada por el cliente.")
+                break
+            
+            # Decodificar los bytes a string y mostrar el mensaje
+            message = data.decode('utf-8')
+            print(f"Cliente dice: {message}")
 
+            # Enviar datos al cliente
+            # Obtener respuesta del servidor
+            response = input("Server: ")
+            
             if response.lower() == 'salir':
                 break
+
+            # Enviar el mensaje al cliente
+            # Es necesario codificar el string a bytes antes de enviar
+            client_socket.send(response.encode('utf-8'))
+
+            
 
     except ConnectionResetError:
         print("La conexión fue cerrada forzosamente por el cliente.")
